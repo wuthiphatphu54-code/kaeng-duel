@@ -56,7 +56,33 @@ signInAnonymously(auth).catch(e=>toast("เข้าสู่ระบบไม�
 onAuthStateChanged(auth,u=>{if(u){uid=u.uid;$("createBtn").disabled=false;$("joinToggle").disabled=false;toast("เชื่อมต่อ Firebase แล้ว ✓")}});
 function listen(code){room=code;if(unsub)unsub();unsub=onValue(ref(db,"rooms/"+room),s=>{roomData=s.val();if(!roomData){toast("ไม่พบห้องนี้");return}renderRoom()},e=>toast("อ่านห้องไม่ได้: "+e.message))}
 async function createRoom(){if(!uid)return toast("กำลังเชื่อมต่อ");try{for(let i=0;i<10;i++){let code=String(Math.floor(100000+Math.random()*900000)),r=ref(db,"rooms/"+code),s=await get(r);if(!s.exists()){side="red";await set(r,{code,status:"lobby",host:uid,players:{red:{uid,name:name()},blue:null},createdAt:Date.now(),history:[]});listen(code);show("lobby");return}}toast("สร้างห้องไม่สำเร็จ")}catch(e){toast("สร้างห้องไม่ได้: "+e.message)}}
-async function joinRoom(){if(!uid)return toast("กำลังเชื่อมต่อ");let code=$("roomCode").value.trim();if(!/^\d{6}$/.test(code))return toast("กรอกรหัส 6 หลัก");try{let r=ref(db,"rooms/"+code),res=await runTransaction(r,v=>{if(!v||v.status!=="lobby"||v.players?.blue)return;v.players.blue={uid,name:name()};return v});if(!res.committed)return toast("ห้องไม่พบหรือมีผู้เล่นครบแล้ว");side="blue";listen(code);show("lobby")}catch(e){toast("เข้าห้องไม่ได้: "+e.message)}}
+
+/* ตรวจห้องและจองตำแหน่ง blue แบบ transaction ที่ path ของ blue โดยตรง */
+async function joinRoom(){
+  if(!uid) return toast("กำลังเชื่อมต่อ Firebase");
+  const code=$("roomCode").value.trim();
+  if(!/^\d{6}$/.test(code)) return toast("กรุณากรอกรหัสห้อง 6 หลัก");
+  try{
+    const roomRef=ref(db,"rooms/"+code);
+    const snapshot=await get(roomRef);
+    if(!snapshot.exists()) return toast("ไม่พบห้องรหัส "+code);
+    const data=snapshot.val();
+    if(data.status!=="lobby") return toast("ห้องนี้ไม่ได้อยู่ในสถานะรอผู้เล่น");
+    if(!data.players?.red) return toast("ข้อมูลเจ้าของห้องไม่ถูกต้อง");
+    if(data.players?.blue) return toast("ห้องนี้มีผู้เล่นครบแล้ว");
+    const blueRef=ref(db,"rooms/"+code+"/players/blue");
+    const result=await runTransaction(blueRef,current=>{
+      if(current!==null) return;
+      return {uid:uid,name:name()};
+    });
+    if(!result.committed) return toast("มีผู้เล่นเข้าห้องนี้ก่อนแล้ว");
+    side="blue";
+    listen(code);
+    show("lobby");
+  }catch(e){
+    toast("เข้าห้องไม่ได้: "+(e.code||e.message));
+  }
+}
 function renderRoom(){if(!roomData)return;$("codeDisplay").textContent=room;$("lobbyRed").textContent=roomData.players?.red?.name||"🔴 รอผู้เล่น";$("lobbyBlue").textContent=roomData.players?.blue?.name||"🔵 รอผู้เล่น";let full=!!roomData.players?.blue;$("lobbyStatus").textContent=full?"ผู้เล่นครบแล้ว พร้อมเริ่มเกม!":"กำลังรอเพื่อนเข้าห้อง...";$("startBtn").disabled=!(side==="red"&&full&&roomData.status==="lobby");if(["playing","finished"].includes(roomData.status)){show("game");renderGame()}}
 async function startGame(){if(side!=="red"||!roomData?.players?.blue)return;try{let d=deckNew(),hands={red:d.splice(0,5),blue:d.splice(0,5)},top=d.pop();await update(ref(db,"rooms/"+room),{status:"playing",deck:d,hands,discard:[top],turn:"red",phase:"draw",history:["เริ่มเกม — แจกไพ่คนละ 5 ใบ"],winner:null})}catch(e){toast("เริ่มเกมไม่ได้: "+e.message)}}
 function renderGame(){if(!roomData)return;$("redName").textContent="🔴 "+(roomData.players?.red?.name||"RED");$("blueName").textContent="🔵 "+(roomData.players?.blue?.name||"BLUE");$("redMeta").textContent="แต้ม "+(roomData.hands?.red?points(roomData.hands.red):"—");$("blueMeta").textContent="แต้ม "+(roomData.hands?.blue?points(roomData.hands.blue):"—");$("mySide").textContent=(side==="red"?"🔴 ":"🔵 ")+"ไพ่ของคุณ";let hand=roomData.hands?.[side]||[];$("handCount").textContent=hand.length+" ใบ";$("myHand").innerHTML="";
