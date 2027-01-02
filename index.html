@@ -1,147 +1,75 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d1b">
-<title>KAENG DUEL ONLINE</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1b"><title>KAENG DUEL ONLINE</title>
 <style>
 :root{--bg:#080d1b;--panel:#111a2d;--line:#273650;--gold:#f5c45c;--muted:#9aabc4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#1b2a49 0,#080d1b 58%);color:#f7f8fc;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#1b2a49,#080d1b 58%);color:#f7f8fc;font-family:system-ui,sans-serif;min-height:100vh}
 button,input{font:inherit}button{border:0;cursor:pointer;font-weight:800}.wrap{max-width:760px;margin:auto;padding:18px 14px 32px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.brand{font-size:21px;font-weight:950;letter-spacing:1px}.brand span{color:var(--gold)}.pill{font-size:11px;color:#b8c7df;border:1px solid #34445e;padding:5px 9px;border-radius:30px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.brand{font-size:21px;font-weight:950}.brand span{color:var(--gold)}.pill{font-size:11px;color:#b8c7df;border:1px solid #34445e;padding:5px 9px;border-radius:30px}
 .panel{background:linear-gradient(145deg,#15213a,#0e1729);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 32px #0003}
-h1{font-size:23px;margin:4px 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.55}
-label{display:block;color:#bdc9db;font-size:12px;margin:10px 0 5px}input{width:100%;background:#080f20;border:1px solid #34445e;border-radius:11px;color:white;padding:12px;outline:none}
-.btn{padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#f9d779,#d99b32);color:#241806}.btn.secondary{background:#253653;color:#e8efff;border:1px solid #405575}.btn.red{background:linear-gradient(135deg,#ef6464,#a91f38);color:white}.btn.blue{background:linear-gradient(135deg,#64a6ff,#2454bc);color:white}.btn:disabled{opacity:.4;cursor:not-allowed}.row{display:flex;gap:8px}.row>*{flex:1}.hidden{display:none!important}
-.score{display:flex;justify-content:space-between;align-items:center;gap:10px}.player{flex:1;border-radius:14px;padding:12px;border:1px solid #ffffff20}.player.red{background:linear-gradient(140deg,#762237,#31182a)}.player.blue{background:linear-gradient(140deg,#173c78,#142442)}.player .name{font-weight:900}.player .meta{font-size:12px;color:#d5deed;margin-top:5px}
-.table{border-radius:18px;background:radial-gradient(ellipse,#18543e,#0b2b28 65%,#081c22);border:5px solid #5d4327;padding:16px;min-height:150px;box-shadow:inset 0 0 30px #0008,0 8px 20px #0005;text-align:center}
-.tabletitle{font-size:11px;letter-spacing:3px;color:#d8c18a;font-weight:900}.piles{display:flex;justify-content:center;gap:28px;margin:14px 0}.pile{width:55px;height:78px;border-radius:8px;background:#f8f5ed;color:#162033;display:grid;place-content:center;font-weight:900;box-shadow:0 4px 8px #0005}.pile.back{background:repeating-linear-gradient(45deg,#203d77,#203d77 5px,#31548e 5px,#31548e 10px);border:2px solid #b9c9e7;color:white;font-size:23px}.small{font-size:11px;color:#d7e1db;margin-top:4px}
-.hand{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;min-height:95px;align-items:center;margin:8px 0}
-.card{width:clamp(43px,11vw,58px);height:clamp(68px,18vw,88px);border-radius:9px;background:#fff;color:#172033;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;box-shadow:0 4px 9px #0005;border:1px solid #ddd;transition:.15s}
-.card.reds{color:#d52d48}.card.face{position:relative;overflow:hidden;background:linear-gradient(155deg,#fffdf5,#e8e0cf);border:2px solid #c5a45b}.card.face .corner{position:absolute;top:3px;left:5px;font-size:12px;line-height:1.05;text-align:center}.card.face .face-art{font-size:30px;line-height:1;margin-top:7px;text-shadow:0 1px 0 #fff}.card.face .face-name{font-size:8px;letter-spacing:.3px;margin-top:3px;font-weight:950}.card.face.reds .face-art{color:#b51f39}.card.face:not(.reds) .face-art{color:#173b70}.card.selected{transform:translateY(-9px);outline:3px solid var(--gold)}.card:disabled{opacity:.5}
-.status{text-align:center;color:#ffdc86;font-weight:800;font-size:13px;margin:10px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button:last-child{grid-column:1/-1}
-.note{font-size:11px;color:#91a2bd;line-height:1.5}.code{font-size:25px;font-weight:950;letter-spacing:5px;color:var(--gold)}
-#toast{position:sticky;bottom:10px;text-align:center;background:#17243a;border:1px solid #52627d;border-radius:12px;padding:10px;margin-top:12px;z-index:5}
-@media(min-width:600px){.wrap{padding-top:28px}.panel{padding:20px}.card{width:60px;height:90px}}
-</style>
-</head>
+h1{font-size:23px;margin:4px 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.55}label{display:block;color:#bdc9db;font-size:12px;margin:10px 0 5px}
+input{width:100%;background:#080f20;border:1px solid #34445e;border-radius:11px;color:white;padding:12px}
+.btn{padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#f9d779,#d99b32);color:#241806}.secondary{background:#253653;color:#e8efff;border:1px solid #405575}.redbtn{background:linear-gradient(135deg,#ef6464,#a91f38);color:white}.bluebtn{background:linear-gradient(135deg,#64a6ff,#2454bc);color:white}
+button:disabled{opacity:.4;cursor:not-allowed}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.hidden{display:none!important}
+.score{display:flex;justify-content:space-between;align-items:center;gap:10px}.player{flex:1;border-radius:14px;padding:12px;border:1px solid #ffffff20;min-width:0}.player.red{background:linear-gradient(140deg,#762237,#31182a)}.player.blue{background:linear-gradient(140deg,#173c78,#142442)}.name{font-weight:900;overflow-wrap:anywhere}.meta{font-size:12px;color:#d5deed;margin-top:5px}
+.table{border-radius:18px;background:radial-gradient(ellipse,#18543e,#0b2b28 65%,#081c22);border:5px solid #5d4327;padding:16px;min-height:150px;text-align:center}.tabletitle{font-size:11px;letter-spacing:3px;color:#d8c18a;font-weight:900}
+.piles{display:flex;justify-content:center;gap:28px;margin:14px 0}.pile{width:55px;height:78px;border-radius:8px;background:#f8f5ed;color:#162033;display:grid;place-content:center;font-weight:900}.back{background:repeating-linear-gradient(45deg,#203d77,#203d77 5px,#31548e 5px,#31548e 10px);border:2px solid #b9c9e7;color:white;font-size:23px}.small{font-size:11px;color:#d7e1db;margin-top:4px}
+.hand{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;min-height:95px;align-items:center;margin:8px 0}.card{width:clamp(43px,11vw,58px);height:clamp(68px,18vw,88px);border-radius:9px;background:#fff;color:#172033;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;box-shadow:0 4px 9px #0005;border:1px solid #ddd;position:relative;padding:2px}
+.card.reds{color:#d52d48}.card.face{background:linear-gradient(155deg,#fffdf5,#e8e0cf);border:2px solid #c5a45b}.corner{position:absolute;top:3px;left:5px;font-size:12px;line-height:1.05}.face-art{font-size:30px;line-height:1;margin-top:7px}.face-name{font-size:8px;margin-top:3px}.card.selected{transform:translateY(-9px);outline:3px solid var(--gold)}
+.status{text-align:center;color:#ffdc86;font-weight:800;font-size:13px;margin:10px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button:last-child{grid-column:1/-1}.note{font-size:11px;color:#91a2bd;line-height:1.5}.code{font-size:25px;font-weight:950;letter-spacing:5px;color:var(--gold)}
+#toast{position:sticky;bottom:10px;text-align:center;background:#17243a;border:1px solid #52627d;border-radius:12px;padding:10px;margin-top:12px}
+</style></head>
 <body><main class="wrap">
 <header><div class="brand">♠ KAENG <span>DUEL</span></div><div class="pill">PRIVATE ROOM · 1 VS 1</div></header>
-<section id="setup" class="panel">
-<h1>เล่นไพ่แคงกับเพื่อน</h1><p class="sub">สร้างห้องส่วนตัวแล้วส่งรหัส 6 หลักให้เพื่อน หรือกรอกรหัสเพื่อเข้าห้องที่เพื่อนสร้างไว้</p>
+<section id="setup" class="panel"><h1>เล่นไพ่แคงกับเพื่อน</h1><p class="sub">สร้างห้องส่วนตัวแล้วส่งรหัส 6 หลักให้เพื่อน หรือกรอกรหัสเพื่อเข้าห้อง</p>
 <label>ชื่อผู้เล่น</label><input id="playerName" maxlength="16" placeholder="ใส่ชื่อของคุณ">
-<div class="row" style="margin-top:14px"><button class="btn" id="createBtn">＋ สร้างห้อง</button><button class="btn secondary" id="joinToggle">เข้าห้อง</button></div>
-<div id="joinBox" class="hidden"><label>รหัสห้อง 6 หลัก</label><input id="roomCode" inputmode="numeric" maxlength="6" placeholder="เช่น 482193"><button class="btn blue" id="joinBtn" style="width:100%;margin-top:10px">เข้าร่วมห้อง</button></div>
-<p class="note" style="margin-top:14px">ต้องตั้งค่า Firebase ก่อนจึงจะเชื่อมต่อออนไลน์ได้จริง ดูคู่มือในไฟล์ README</p>
-</section>
-<section id="lobby" class="panel hidden">
-<div class="sub">รหัสห้องส่วนตัว</div><div class="code" id="codeDisplay">------</div>
+<div class="row" style="margin-top:14px"><button class="btn" id="createBtn" disabled>＋ สร้างห้อง</button><button class="btn secondary" id="joinToggle" disabled>เข้าห้อง</button></div>
+<div id="joinBox" class="hidden"><label>รหัสห้อง 6 หลัก</label><input id="roomCode" inputmode="numeric" maxlength="6" placeholder="เช่น 482193"><button class="btn bluebtn" id="joinBtn" style="width:100%;margin-top:10px">เข้าร่วมห้อง</button></div>
+<p class="note">เกมออนไลน์สำหรับเล่นสนุกกับเพื่อน ไม่มีระบบเดิมพัน</p></section>
+<section id="lobby" class="panel hidden"><div class="sub">รหัสห้องส่วนตัว</div><div class="code" id="codeDisplay">------</div>
 <div class="row" style="margin:10px 0"><button class="btn secondary" id="copyBtn">คัดลอกรหัส</button><button class="btn secondary" id="shareBtn">แชร์คำเชิญ</button></div>
 <div class="score"><div class="player red"><div class="name" id="lobbyRed">🔴 รอผู้เล่น</div><div class="meta">ฝั่งสีแดง</div></div><div class="player blue"><div class="name" id="lobbyBlue">🔵 รอผู้เล่น</div><div class="meta">ฝั่งสีน้ำเงิน</div></div></div>
-<p class="status" id="lobbyStatus">กำลังรอผู้เล่นอีกคน...</p><button class="btn" id="startBtn" style="width:100%" disabled>เริ่มเกม</button>
-<button class="btn secondary" id="leaveBtn" style="width:100%;margin-top:8px">ออกจากห้อง</button>
-</section>
-<section id="game" class="hidden">
-<div class="score"><div class="player red"><div class="name" id="redName">🔴 RED</div><div class="meta" id="redMeta">แต้ม —</div></div><div style="font-weight:950;color:var(--gold)">VS</div><div class="player blue"><div class="name" id="blueName">🔵 BLUE</div><div class="meta" id="blueMeta">แต้ม —</div></div></div>
+<p class="status" id="lobbyStatus">กำลังรอผู้เล่นอีกคน...</p><button class="btn" id="startBtn" style="width:100%" disabled>เริ่มเกม</button><button class="btn secondary" id="leaveBtn" style="width:100%;margin-top:8px">ออกจากห้อง</button></section>
+<section id="game" class="hidden"><div class="score"><div class="player red"><div class="name" id="redName">🔴 RED</div><div class="meta" id="redMeta">แต้ม —</div></div><b style="color:var(--gold)">VS</b><div class="player blue"><div class="name" id="blueName">🔵 BLUE</div><div class="meta" id="blueMeta">แต้ม —</div></div></div>
 <div class="panel" style="padding:10px"><div class="table"><div class="tabletitle">♣ BATTLE TABLE ♣</div><div class="piles"><div><div class="pile back">♠</div><div class="small">กองจั่ว <span id="deckCount">0</span></div></div><div><div class="pile" id="discardTop">?</div><div class="small">กองทิ้ง</div></div></div><div class="status" id="turnStatus">กำลังโหลด...</div></div></div>
-<div class="panel"><div class="score"><b id="mySide">ไพ่ของคุณ</b><span class="sub" id="handCount"></span></div><div class="hand" id="myHand"></div><div class="actions"><button class="btn" id="drawBtn">จั่วไพ่</button><button class="btn secondary" id="takeBtn">เก็บกองทิ้ง</button><button class="btn red" id="discardBtn" disabled>ทิ้งไพ่ที่เลือก</button><button class="btn" id="kaengBtn" style="grid-column:1/-1" disabled>⚡ เรียกแคง</button></div><p class="note">เลือกไพ่ 1 ใบเพื่อทิ้ง หรือเลือกไพ่เลขเดียวกัน 2–3 ใบเพื่อทิ้งพร้อมกัน · J=แจ็ค ♞ / Q=ควีน ♛ / K=คิง ♚</p></div>
-<div class="panel"><b>ประวัติการเล่น</b><div id="history" class="note" style="margin-top:8px">ยังไม่มีรายการ</div><button class="btn secondary" id="backBtn" style="width:100%;margin-top:12px">กลับหน้าห้อง</button></div>
-</section>
-<div id="toast">พร้อมเล่นเมื่อเชื่อมต่อ Firebase</div>
-</main>
+<div class="panel"><div class="score"><b id="mySide">ไพ่ของคุณ</b><span class="sub" id="handCount"></span></div><div class="hand" id="myHand"></div>
+<div class="actions"><button class="btn" id="drawBtn">จั่วไพ่</button><button class="btn secondary" id="takeBtn">เก็บกองทิ้ง</button><button class="btn redbtn" id="discardBtn" disabled>ทิ้งไพ่ที่เลือก</button><button class="btn" id="kaengBtn" disabled>⚡ เรียกแคง</button></div>
+<p class="note">เลือกไพ่ 1 ใบ หรือเลือกไพ่เลขเดียวกัน 2–3 ใบเพื่อทิ้งพร้อมกัน · J=แจ็ค ♞ / Q=ควีน ♛ / K=คิง ♚</p></div>
+<div class="panel"><b>ประวัติการเล่น</b><div id="history" class="note" style="margin-top:8px">ยังไม่มีรายการ</div><button class="btn secondary" id="backBtn" style="width:100%;margin-top:12px">กลับหน้าห้อง</button></div></section>
+<div id="toast">กำลังเชื่อมต่อ Firebase...</div></main>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getDatabase,ref,set,get,update,onValue,runTransaction,remove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-// ใส่ค่าจาก Firebase Console > Project settings > Your apps
-const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://PASTE_PROJECT_ID-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
-};
-const $=id=>document.getElementById(id);
-let db,uid="",room="",side="",roomData=null,unsubscribe=null,selected=[],busy=false;
-const suits=["♠","♥","♦","♣"],faces=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-const val=c=>c.n===1?1:c.n>=11?10:c.n;
-const cardText=c=>faces[c.n-1]+c.s;
-const toast=t=>$("toast").textContent=t;
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInAnonymously,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getDatabase,ref,set,get,update,onValue,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig={apiKey:"AIzaSyB9xW2iFXnRJLkHv7wJ2SvCjG9HlXCuz08",authDomain:"kaeng-duel-735ab.firebaseapp.com",databaseURL:"https://kaeng-duel-735ab-default-rtdb.firebaseio.com/",projectId:"kaeng-duel-735ab",appId:"1:604356148780:web:306a214e5024ed48f6db89",measurementId:"G-HPQ4XJ7T3J"};
+const $=id=>document.getElementById(id),suits=["♠","♥","♦","♣"],faces=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+let db,uid="",room="",side="",roomData=null,unsub=null,selected=[],busy=false;
+const toast=t=>$("toast").textContent=t, val=c=>c.n===1?1:c.n>=11?10:c.n, cardText=c=>faces[c.n-1]+c.s, points=h=>(h||[]).reduce((a,c)=>a+val(c),0);
 const deckNew=()=>{let d=suits.flatMap(s=>faces.map((f,i)=>({s,n:i+1,id:s+i})));for(let i=d.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d};
-const points=h=>h.reduce((a,c)=>a+val(c),0);
-function show(which){["setup","lobby","game"].forEach(x=>$(x).classList.toggle("hidden",x!==which))}
-function needConfig(){return firebaseConfig.apiKey.startsWith("PASTE_")||firebaseConfig.projectId==="PASTE_PROJECT_ID"}
-if(needConfig()){toast("ยังไม่ได้ตั้งค่า Firebase — เปิด README เพื่อทำตามขั้นตอน");$("createBtn").disabled=true;$("joinToggle").disabled=true}
-else{
- const app=initializeApp(firebaseConfig);const auth=getAuth(app);db=getDatabase(app);
- signInAnonymously(auth).catch(e=>toast("เชื่อมต่อไม่ได้: "+e.message));
- onAuthStateChanged(auth,u=>{if(u){uid=u.uid;toast("เชื่อมต่อออนไลน์แล้ว ✓")}});
-}
-$("joinToggle").onclick=()=>$("joinBox").classList.toggle("hidden");
-function makeCode(){return String(Math.floor(100000+Math.random()*900000))}
-function listen(code){room=code;if(unsubscribe)unsubscribe();unsubscribe=onValue(ref(db,"rooms/"+room),snap=>{roomData=snap.val();if(!roomData){toast("ไม่พบห้องนี้");return}renderRoom()})}
-async function createRoom(){
- if(!uid)return toast("กำลังเชื่อมต่อ กรุณารอสักครู่");let name=$("playerName").value.trim()||"ผู้เล่นแดง";
- for(let tries=0;tries<8;tries++){let code=makeCode(),r=ref(db,"rooms/"+code),s=await get(r);if(!s.exists()){
-  side="red";await set(r,{code,status:"lobby",host:uid,players:{red:{uid,name},blue:null},createdAt:Date.now(),round:1,history:[]});listen(code);show("lobby");return;
- }}toast("สร้างห้องไม่สำเร็จ ลองใหม่อีกครั้ง");
-}
-async function joinRoom(){
- if(!uid)return toast("กำลังเชื่อมต่อ");let code=$("roomCode").value.trim(),name=$("playerName").value.trim()||"ผู้เล่นน้ำเงิน";
- if(!/^\d{6}$/.test(code))return toast("กรอกรหัสห้อง 6 หลัก");
- let r=ref(db,"rooms/"+code),result=await runTransaction(r,v=>{if(!v||v.status!=="lobby"||v.players?.blue)return;v.players.blue={uid,name};return v});
- if(!result.committed)return toast("ห้องไม่พบหรือมีผู้เล่นครบแล้ว");
- side="blue";listen(code);show("lobby");
-}
-function renderRoom(){
- if(!roomData)return;
- $("codeDisplay").textContent=room;
- $("lobbyRed").textContent=roomData.players?.red?.name||"🔴 รอผู้เล่น";
- $("lobbyBlue").textContent=roomData.players?.blue?.name||"🔵 รอผู้เล่น";
- let full=!!roomData.players?.blue;
- $("lobbyStatus").textContent=full?"ผู้เล่นครบแล้ว พร้อมเริ่มเกม!":"กำลังรอเพื่อนเข้าห้อง...";
- $("startBtn").disabled=!(side==="red"&&full&&roomData.status==="lobby");
- if(roomData.status==="playing"||roomData.status==="finished"){show("game");renderGame()}
-}
-async function startGame(){
- if(side!=="red"||!roomData?.players?.blue)return;
- let d=deckNew(),hands={red:d.splice(0,5),blue:d.splice(0,5)},top=d.pop();
- await update(ref(db,"rooms/"+room),{status:"playing",deck:d,hands,discard:[top],turn:"red",phase:"draw",selected:null,history:["เริ่มเกม — แจกไพ่คนละ 5 ใบ"],winner:null});
-}
-function renderGame(){
- let me=roomData.players?.[side],other=side==="red"?"blue":"red";
- $("redName").textContent="🔴 "+(roomData.players?.red?.name||"RED");
- $("blueName").textContent="🔵 "+(roomData.players?.blue?.name||"BLUE");
- $("redMeta").textContent="แต้ม "+(roomData.hands?.red?points(roomData.hands.red):"—");
- $("blueMeta").textContent="แต้ม "+(roomData.hands?.blue?points(roomData.hands.blue):"—");
- $("mySide").textContent=(side==="red"?"🔴 ":"🔵 ")+"ไพ่ของคุณ";
- let hand=roomData.hands?.[side]||[];$("handCount").textContent=hand.length+" ใบ";
- $("myHand").innerHTML="";hand.forEach((c,i)=>{let b=document.createElement("button");b.className="card "+("♥♦".includes(c.s)?"reds ":"")+(c.n>=11?"face ":"")+(selected.includes(i)?"selected":"");
- if(c.n>=11){const faceInfo={11:["♞","JACK","แจ็ค"],12:["♛","QUEEN","ควีน"],13:["♚","KING","คิง"]}[c.n];b.innerHTML=`<span class="corner">${faces[c.n-1]}<br>${c.s}</span><span class="face-art">${faceInfo[0]}</span><span class="face-name">${faceInfo[1]}</span>`;}
- else{b.innerHTML=`<span>${cardText(c)}</span><span style="font-size:25px">${c.s}</span>`;}b.onclick=()=>{if(roomData.turn!==side||roomData.phase!=="discard")return;selected=selected.includes(i)?selected.filter(x=>x!==i):[...selected,i];if(selected.length>3)selected.shift();renderGame()};$("myHand").append(b)});
- let top=roomData.discard?.at(-1);if(top&&top.n>=11){const faceInfo={11:["♞","J"],12:["♛","Q"],13:["♚","K"]}[top.n];$("discardTop").innerHTML=`<span style="font-size:11px">${faceInfo[1]} ${top.s}</span><span style="font-size:29px">${faceInfo[0]}</span><span style="font-size:9px">${({11:"JACK",12:"QUEEN",13:"KING"})[top.n]}</span>`;}
- else{$("discardTop").innerHTML=top?`${cardText(top)}<br><span style="font-size:23px">${top.s}</span>`:"?";}
- $("deckCount").textContent=roomData.deck?.length||0;
- let mine=roomData.turn===side,phase=roomData.phase;
- $("turnStatus").textContent=roomData.status==="finished"?(roomData.winner==="draw"?"เสมอกัน":(roomData.winner===side?"🏆 คุณชนะ!":"อีกฝ่ายชนะ")):(mine?"ตาของคุณ — "+(phase==="draw"?"จั่วหรือเก็บกองทิ้ง":"เลือกไพ่แล้วทิ้ง"):"รอ "+(roomData.players?.[roomData.turn]?.name||"คู่แข่ง")+" เล่น");
- $("drawBtn").disabled=!mine||phase!=="draw"||!roomData.deck?.length;
- $("takeBtn").disabled=!mine||phase!=="draw"||!roomData.discard?.length;
- $("discardBtn").disabled=!mine||phase!=="discard"||selected.length<1;
- $("kaengBtn").disabled=!mine||phase!=="draw";
- $("history").innerHTML=(roomData.history||[]).slice(-8).reverse().map(x=>"<div>• "+escapeHtml(x)+"</div>").join("");
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function act(fn){if(busy)return;busy=true;try{let snap=await get(ref(db,"rooms/"+room)),r=snap.val();if(!r||r.turn!==side||r.status!=="playing")throw Error("ไม่ใช่ตาของคุณ");await fn(r)}catch(e){toast(e.message||"ทำรายการไม่สำเร็จ")}finally{busy=false}}
-$("drawBtn").onclick=()=>act(async r=>{if(r.phase!=="draw"||!r.deck.length)return;let c=r.deck.pop();r.hands[side].push(c);r.phase="discard";r.history=[...(r.history||[]),`${r.players[side].name} จั่วไพ่`];selected=[];await set(ref(db,"rooms/"+room),r)});
-$("takeBtn").onclick=()=>act(async r=>{if(r.phase!=="draw"||!r.discard.length)return;r.hands[side].push(r.discard.pop());r.phase="discard";r.history=[...(r.history||[]),`${r.players[side].name} เก็บกองทิ้ง`];selected=[];await set(ref(db,"rooms/"+room),r)});
-$("discardBtn").onclick=()=>act(async r=>{if(r.phase!=="discard"||!selected.length)return;let h=r.hands[side],cards=selected.map(i=>h[i]);if(cards.length>3||cards.some(c=>c.n!==cards[0].n))throw Error("เลือกไพ่เลขเดียวกัน 1–3 ใบ");h=h.filter((c,i)=>!selected.includes(i));r.hands[side]=h;r.discard.push(...cards);r.history=[...(r.history||[]),`${r.players[side].name} ทิ้ง ${cards.map(cardText).join(" ")}`];r.turn=side==="red"?"blue":"red";r.phase="draw";selected=[];await set(ref(db,"rooms/"+room),r)});
-$("kaengBtn").onclick=()=>act(async r=>{let a=points(r.hands.red),b=points(r.hands.blue);r.status="finished";r.winner=a===b?"draw":a<b?"red":"blue";r.history=[...(r.history||[]),`${r.players[side].name} เรียกแคง — แต้มแดง ${a} / น้ำเงิน ${b}`];await set(ref(db,"rooms/"+room),r)});
-$("startBtn").onclick=startGame;
-$("createBtn").onclick=createRoom;$("joinBtn").onclick=joinRoom;
-$("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(room);toast("คัดลอกรหัสห้องแล้ว")};
-$("shareBtn").onclick=async()=>{let text="มาเล่นไพ่แคงกับฉัน! รหัสห้อง: "+room; if(navigator.share)await navigator.share({title:"KAENG DUEL",text});else{await navigator.clipboard.writeText(text);toast("คัดลอกข้อความเชิญแล้ว")}};
-$("leaveBtn").onclick=()=>{if(unsubscribe)unsubscribe();room="";side="";show("setup")};
-$("backBtn").onclick=()=>show("lobby");
+const show=w=>["setup","lobby","game"].forEach(x=>$(x).classList.toggle("hidden",x!==w));
+const name=()=>($("playerName").value.trim()||"ผู้เล่น").slice(0,16);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=initializeApp(firebaseConfig),auth=getAuth(app);db=getDatabase(app);
+signInAnonymously(auth).catch(e=>toast("เข้าสู่ระบบไม่สำเร็จ: "+e.message));
+onAuthStateChanged(auth,u=>{if(u){uid=u.uid;$("createBtn").disabled=false;$("joinToggle").disabled=false;toast("เชื่อมต่อ Firebase แล้ว ✓")}});
+function listen(code){room=code;if(unsub)unsub();unsub=onValue(ref(db,"rooms/"+room),s=>{roomData=s.val();if(!roomData){toast("ไม่พบห้องนี้");return}renderRoom()},e=>toast("อ่านห้องไม่ได้: "+e.message))}
+async function createRoom(){if(!uid)return toast("กำลังเชื่อมต่อ");try{for(let i=0;i<10;i++){let code=String(Math.floor(100000+Math.random()*900000)),r=ref(db,"rooms/"+code),s=await get(r);if(!s.exists()){side="red";await set(r,{code,status:"lobby",host:uid,players:{red:{uid,name:name()},blue:null},createdAt:Date.now(),history:[]});listen(code);show("lobby");return}}toast("สร้างห้องไม่สำเร็จ")}catch(e){toast("สร้างห้องไม่ได้: "+e.message)}}
+async function joinRoom(){if(!uid)return toast("กำลังเชื่อมต่อ");let code=$("roomCode").value.trim();if(!/^\d{6}$/.test(code))return toast("กรอกรหัส 6 หลัก");try{let r=ref(db,"rooms/"+code),res=await runTransaction(r,v=>{if(!v||v.status!=="lobby"||v.players?.blue)return;v.players.blue={uid,name:name()};return v});if(!res.committed)return toast("ห้องไม่พบหรือมีผู้เล่นครบแล้ว");side="blue";listen(code);show("lobby")}catch(e){toast("เข้าห้องไม่ได้: "+e.message)}}
+function renderRoom(){if(!roomData)return;$("codeDisplay").textContent=room;$("lobbyRed").textContent=roomData.players?.red?.name||"🔴 รอผู้เล่น";$("lobbyBlue").textContent=roomData.players?.blue?.name||"🔵 รอผู้เล่น";let full=!!roomData.players?.blue;$("lobbyStatus").textContent=full?"ผู้เล่นครบแล้ว พร้อมเริ่มเกม!":"กำลังรอเพื่อนเข้าห้อง...";$("startBtn").disabled=!(side==="red"&&full&&roomData.status==="lobby");if(["playing","finished"].includes(roomData.status)){show("game");renderGame()}}
+async function startGame(){if(side!=="red"||!roomData?.players?.blue)return;try{let d=deckNew(),hands={red:d.splice(0,5),blue:d.splice(0,5)},top=d.pop();await update(ref(db,"rooms/"+room),{status:"playing",deck:d,hands,discard:[top],turn:"red",phase:"draw",history:["เริ่มเกม — แจกไพ่คนละ 5 ใบ"],winner:null})}catch(e){toast("เริ่มเกมไม่ได้: "+e.message)}}
+function renderGame(){if(!roomData)return;$("redName").textContent="🔴 "+(roomData.players?.red?.name||"RED");$("blueName").textContent="🔵 "+(roomData.players?.blue?.name||"BLUE");$("redMeta").textContent="แต้ม "+(roomData.hands?.red?points(roomData.hands.red):"—");$("blueMeta").textContent="แต้ม "+(roomData.hands?.blue?points(roomData.hands.blue):"—");$("mySide").textContent=(side==="red"?"🔴 ":"🔵 ")+"ไพ่ของคุณ";let hand=roomData.hands?.[side]||[];$("handCount").textContent=hand.length+" ใบ";$("myHand").innerHTML="";
+hand.forEach((c,i)=>{let b=document.createElement("button");b.className="card "+("♥♦".includes(c.s)?"reds ":"")+(c.n>=11?"face ":"")+(selected.includes(i)?"selected":"");if(c.n>=11){let f={11:["♞","JACK"],12:["♛","QUEEN"],13:["♚","KING"]}[c.n];b.innerHTML=`<span class="corner">${faces[c.n-1]}<br>${c.s}</span><span class="face-art">${f[0]}</span><span class="face-name">${f[1]}</span>`}else b.innerHTML=`<span>${cardText(c)}</span><span style="font-size:25px">${c.s}</span>`;b.onclick=()=>{if(roomData.turn!==side||roomData.phase!=="discard")return;selected=selected.includes(i)?selected.filter(x=>x!==i):[...selected,i];if(selected.length>3)selected.shift();renderGame()};$("myHand").append(b)});
+let top=roomData.discard?.at(-1);if(top&&top.n>=11){let f={11:["♞","J","JACK"],12:["♛","Q","QUEEN"],13:["♚","K","KING"]}[top.n];$("discardTop").innerHTML=`<span>${f[1]} ${top.s}</span><span style="font-size:29px">${f[0]}</span><span style="font-size:9px">${f[2]}</span>`}else $("discardTop").innerHTML=top?`${cardText(top)}<br><span style="font-size:23px">${top.s}</span>`:"?";
+$("deckCount").textContent=roomData.deck?.length||0;let mine=roomData.turn===side,phase=roomData.phase;$("turnStatus").textContent=roomData.status==="finished"?(roomData.winner==="draw"?"เสมอกัน":roomData.winner===side?"🏆 คุณชนะ!":"อีกฝ่ายชนะ"):(mine?"ตาของคุณ — "+(phase==="draw"?"จั่วหรือเก็บกองทิ้ง":"เลือกไพ่แล้วทิ้ง"):"รอ "+(roomData.players?.[roomData.turn]?.name||"คู่แข่ง")+" เล่น");$("drawBtn").disabled=!mine||phase!=="draw"||!roomData.deck?.length;$("takeBtn").disabled=!mine||phase!=="draw"||!roomData.discard?.length;$("discardBtn").disabled=!mine||phase!=="discard"||selected.length<1;$("kaengBtn").disabled=!mine||phase!=="draw"||roomData.status!=="playing";$("history").innerHTML=(roomData.history||[]).slice(-8).reverse().map(x=>"<div>• "+esc(x)+"</div>").join("")}
+async function act(fn){if(busy)return;busy=true;try{let s=await get(ref(db,"rooms/"+room)),r=s.val();if(!r||r.turn!==side||r.status!=="playing")throw Error("ไม่ใช่ตาของคุณ");await fn(r)}catch(e){toast(e.message||"ทำรายการไม่สำเร็จ")}finally{busy=false}}
+$("drawBtn").onclick=()=>act(async r=>{if(r.phase!=="draw"||!r.deck?.length)throw Error("ไม่มีไพ่ให้จั่ว");r.hands[side].push(r.deck.pop());r.phase="discard";r.history=[...(r.history||[]),r.players[side].name+" จั่วไพ่"];selected=[];await set(ref(db,"rooms/"+room),r)});
+$("takeBtn").onclick=()=>act(async r=>{if(r.phase!=="draw"||!r.discard?.length)throw Error("ไม่มีไพ่ในกองทิ้ง");r.hands[side].push(r.discard.pop());r.phase="discard";r.history=[...(r.history||[]),r.players[side].name+" เก็บกองทิ้ง"];selected=[];await set(ref(db,"rooms/"+room),r)});
+$("discardBtn").onclick=()=>act(async r=>{if(r.phase!=="discard"||!selected.length)throw Error("เลือกไพ่ก่อน");let h=r.hands[side],cards=selected.map(i=>h[i]);if(cards.length>3||cards.some(c=>c.n!==cards[0].n))throw Error("เลือกไพ่เลขเดียวกัน 1–3 ใบ");r.hands[side]=h.filter((c,i)=>!selected.includes(i));r.discard.push(...cards);r.history=[...(r.history||[]),r.players[side].name+" ทิ้ง "+cards.map(cardText).join(" ")];r.turn=side==="red"?"blue":"red";r.phase="draw";selected=[];await set(ref(db,"rooms/"+room),r)});
+$("kaengBtn").onclick=()=>act(async r=>{let a=points(r.hands.red),b=points(r.hands.blue);r.status="finished";r.winner=a===b?"draw":a<b?"red":"blue";r.history=[...(r.history||[]),r.players[side].name+" เรียกแคง — แต้มแดง "+a+" / น้ำเงิน "+b];await set(ref(db,"rooms/"+room),r)});
+$("joinToggle").onclick=()=>$("joinBox").classList.toggle("hidden");$("createBtn").onclick=createRoom;$("joinBtn").onclick=joinRoom;$("startBtn").onclick=startGame;
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(room);toast("คัดลอกรหัสห้องแล้ว")}catch{toast("จดรหัสห้องนี้ไว้: "+room)}};
+$("shareBtn").onclick=async()=>{let text="มาเล่นไพ่แคงกับฉัน! รหัสห้อง: "+room;try{if(navigator.share)await navigator.share({title:"KAENG DUEL",text});else{await navigator.clipboard.writeText(text);toast("คัดลอกข้อความเชิญแล้ว")}}catch{toast("รหัสห้อง: "+room)}};
+$("leaveBtn").onclick=()=>{if(unsub)unsub();unsub=null;room="";side="";roomData=null;selected=[];show("setup")};$("backBtn").onclick=()=>show("lobby");
 </script></body></html>
